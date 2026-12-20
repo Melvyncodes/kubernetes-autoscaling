@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replica Meter | CPU scaling lab</title><link rel="stylesheet" href="./style.css">
+<main><header><p>Kubernetes / CPU scaling lab</p><h1>Replica Meter</h1></header>
+<section><div><h2>Model a CPU sample</h2><p>Adjust the average CPU load across the running pods. A pod is one running copy of this sample workload.</p>
+<label for="pods">Running pods</label><select id="pods"></select>
+<label for="cpu">CPU as % of requested capacity</label><input id="cpu" type="range" min="0" max="200" value="90"><output for="cpu" id="reading">90%</output></div>
+<article aria-live="polite"><h2>Recommended pods</h2><strong id="count">…</strong><div id="meter" aria-hidden="true"></div><p id="reason"></p></article></section>
+<footer>One sample, with a 10% tolerance. A live cluster also considers metric availability, scaling policies and recent recommendations.</footer></main><script type="module" src="./app.mjs"></script></html>
