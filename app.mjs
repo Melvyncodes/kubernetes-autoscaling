@@ -6,6 +6,16 @@ async function start() {
   const { spec } = await response.json();
   for (let n = spec.minReplicas; n <= spec.maxReplicas; n++) byId("pods").add(new Option(n, n));
   byId("pods").value = "4";
+  const presets=document.createElement('div');
+  presets.id='cpu-presets';
+  for(const value of [20,60,150]){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=value+'% CPU';
+    button.onclick=()=>{byId('cpu').value=String(value);render();};
+    presets.append(button);
+  }
+  byId('reading').after(presets);
   function render() {
     const current = Number(byId("pods").value);
     const load = Number(byId("cpu").value);
@@ -26,3 +36,5 @@ async function start() {
   render();
 }
 start().catch(() => { byId("reason").textContent = "Could not load the scaling policy. Serve this folder over HTTP and reload."; });
+
+
